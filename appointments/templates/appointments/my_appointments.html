@@ -1,0 +1,83 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Appointments - SpaCare</title>
+    <link rel="stylesheet" href="{% static 'appointments/style.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">SpaCare</div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="{% url 'book_appointment' %}">Book Appointment</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</nav>
+
+<section class="services">
+
+    <h2>My Appointments</h2>
+
+    {% if appointments %}
+
+        {% for appointment in appointments %}
+
+            <div class="appointment-card">
+
+                <h3>{{ appointment.service.name }}</h3>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ appointment.date }}
+                </p>
+
+                <p>
+                    <strong>Time:</strong>
+                    {{ appointment.time }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ appointment.status }}
+                </p>
+
+                {% if appointment.status != 'Cancelled' %}
+
+                    <a
+                        href="{% url 'cancel_appointment' appointment.id %}"
+                        class="btn"
+                    >
+                        Cancel Appointment
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You don't have any appointments yet.</p>
+
+        <br>
+
+        <a href="{% url 'book_appointment' %}" class="btn">
+            Book Your First Appointment
+        </a>
+
+    {% endif %}
+
+</section>
+
+<footer>
+    <p>© 2026 SpaCare. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - SpaCare</title>
+    <link rel="stylesheet" href="{% static 'appointments/style.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">SpaCare</div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="{% url 'login' %}">Login</a>
+    </div>
+</nav>
+
+<div class="form-container">
+
+    <h1>Create Your Account</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <label>Confirm Password</label>
+        <input type="password" name="password2" required>
+
+        <button type="submit" class="btn">
+            Register
+        </button>
+
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Login here</a>
+    </p>
+
+</div>
+
+<footer>
+    <p>© 2026 SpaCare. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -13,4 +13,5 @@ urlpatterns = [
         views.cancel_appointment,
         name='cancel_appointment'
     ),
+
 ]

@@ -1,74 +1,311 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>SpaCare</title>
-    <link rel="stylesheet" href="{% static 'appointments/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpaCare | Relax. Refresh. Rejuvenate.</title>
+
+    <link rel="stylesheet"
+          href="{% static 'appointments/style.css' %}">
 </head>
+
 <body>
 
-    <nav class="navbar">
-        <div class="logo">SpaCare</div>
+<!-- NAVIGATION -->
+<nav class="navbar">
 
-        <div>
-            <a href="/">Home</a>
-            <a href="{% url 'my_appointments' %}">My Appointments</a>
-            <a href="{% url 'logout' %}">Logout</a>
-        </div>
-    </nav>
+    <div class="logo">
+        Spa<span>Care</span>
+    </div>
 
-    <section class="hero">
-        <h1>Relax. Refresh. Rejuvenate.</h1>
-        <p>Your wellness is our priority.</p>
+    <div class="nav-links">
 
-        <a href="{% url 'book_appointment' %}" class="btn">
-            Book Appointment
+        <a href="/">Home</a>
+
+        {% if user.is_authenticated %}
+
+        <span style="color: #70445c;
+font-weight: bold;">
+            Welcome,{{ user.username}}!
+        </span>
+
+            <a href="{% url 'my_appointments' %}">
+                My Appointments
+            </a>
+
+            <a href="{% url 'logout' %}">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+            <a href="{% url 'register' %}" class="nav-register">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <p class="hero-small">
+            WELCOME TO SPACARE
+        </p>
+
+        <h1>
+            Relax. Refresh.<br>
+            <span>Rejuvenate.</span>
+        </h1>
+
+        <p class="hero-text">
+            Escape the stress of everyday life and experience
+            complete relaxation, beauty and wellness.
+        </p>
+
+        <a href="{% url 'book_appointment' %}"
+           class="hero-button">
+            Book Your Appointment
         </a>
-    </section>
 
-    <section class="services">
+    </div>
 
-        <h2>Our Spa Services</h2>
+</section>
 
-        <div class="service-container">
 
-            {% for service in services %}
+<!-- INTRODUCTION -->
+<section class="intro">
 
-                <div class="service-card">
+    <p class="section-label">
+        YOUR WELLNESS MATTERS
+    </p>
 
-                    <h3>{{ service.name }}</h3>
+    <h2>
+        A Place To Relax & Reconnect
+    </h2>
 
-                    <p>{{ service.description }}</p>
+    <p>
+        At SpaCare, we provide professional spa treatments
+        designed to help you relax, refresh and feel your best.
+    </p>
 
-                    <p>
-                        <strong>Duration:</strong>
-                        {{ service.duration }} minutes
-                    </p>
+</section>
 
-                    <p>
-                        <strong>Price:</strong>
-                        ₦{{ service.price }}
-                    </p>
 
-                    <a href="{% url 'book_appointment' %}" class="btn">
-                        Book Now
-                    </a>
+<!-- SERVICES -->
+<section class="services">
 
-                </div>
+    <div class="section-heading">
 
-            {% empty %}
+        <p class="section-label">
+            WHAT WE OFFER
+        </p>
 
-                <p>No services available.</p>
+        <h2>
+            Our Spa Services
+        </h2>
 
-            {% endfor %}
+        <p>
+            Choose from our range of relaxing and rejuvenating
+            treatments.
+        </p>
+
+    </div>
+
+
+    <div class="service-container">
+
+        {% for service in services %}
+
+        <div class="service-card">
+
+            <div class="service-icon">
+
+                {% if forloop.counter == 1 %}
+                    💆
+                {% elif forloop.counter == 2 %}
+                    ✨
+                {% elif forloop.counter == 3 %}
+                    💅
+                {% elif forloop.counter == 4 %}
+                    🧖
+                {% else %}
+                    🌸
+                {% endif %}
+
+            </div>
+
+            <h3>
+                {{ service.name }}
+            </h3>
+
+            <p class="service-description">
+                {{ service.description }}
+            </p>
+
+            <div class="service-details">
+
+                <span>
+                    ⏱ {{ service.duration }} mins
+                </span>
+
+                <strong>
+                    ₦{{ service.price }}
+                </strong>
+
+            </div>
+
+            <a href="{% url 'book_appointment' %}"
+               class="service-button">
+                Book Now
+            </a>
 
         </div>
 
-    </section>
+        {% empty %}
 
-    <footer>
-        <p>© 2026 SpaCare. All Rights Reserved.</p>
-    </footer>
+        <div class="empty-services">
+
+            <p>
+                No services available at the moment.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="why-us">
+
+    <div class="section-heading">
+
+        <p class="section-label">
+            WHY CHOOSE SPACARE
+        </p>
+
+        <h2>
+            Your Relaxation Is Our Priority
+        </h2>
+
+    </div>
+
+
+    <div class="benefits">
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                🌿
+            </div>
+
+            <h3>
+                Peaceful Environment
+            </h3>
+
+            <p>
+                Enjoy a calm and comfortable environment
+                designed for complete relaxation.
+            </p>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                💎
+            </div>
+
+            <h3>
+                Professional Service
+            </h3>
+
+            <p>
+                Our treatments are designed to provide
+                quality care and relaxation.
+            </p>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                ❤️
+            </div>
+
+            <h3>
+                Customer Care
+            </h3>
+
+            <p>
+                We put your comfort and satisfaction
+                first every time.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+
+    <h2>
+        Ready To Relax?
+    </h2>
+
+    <p>
+        Book your spa appointment today.
+    </p>
+
+    <a href="{% url 'book_appointment' %}"
+       class="hero-button">
+        Book Now
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-logo">
+        Spa<span>Care</span>
+    </div>
+
+    <p>
+        Relax • Refresh • Rejuvenate
+    </p>
+
+    <p class="copyright">
+        © 2026 SpaCare. All Rights Reserved.
+    </p>
+
+</footer>
 
 </body>
+</html>

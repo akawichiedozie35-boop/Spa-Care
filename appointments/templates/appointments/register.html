@@ -1,62 +1,142 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Register - SpaCare</title>
-    <link rel="stylesheet" href="{% static 'appointments/style.css' %}">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | SpaCare</title>
+
+    <link rel="stylesheet"
+          href="/static/appointments/style.css">
 </head>
 
 <body>
 
 <nav class="navbar">
-    <div class="logo">SpaCare</div>
 
-    <div>
-        <a href="/">Home</a>
-        <a href="{% url 'login' %}">Login</a>
+    <div class="logo">
+        Spa<span>Care</span>
     </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="{% url 'login' %}">
+            Login
+        </a>
+
+    </div>
+
 </nav>
+
 
 <div class="form-container">
 
     <h1>Create Your Account</h1>
 
+    <p style="text-align:center; color:#777; margin-bottom:25px;">
+        Join SpaCare and manage your spa appointments easily.
+    </p>
+
+
     {% if messages %}
+
         {% for message in messages %}
-            <p>{{ message }}</p>
+
+            <p style="text-align:center; color:#9b637f;">
+                {{ message }}
+            </p>
+
         {% endfor %}
+
     {% endif %}
+
 
     <form method="POST">
 
         {% csrf_token %}
 
+
         <label>Username</label>
-        <input type="text" name="username" required>
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Choose a username"
+            required
+        >
+
 
         <label>Password</label>
-        <input type="password" name="password" required>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            required
+        >
+
 
         <label>Confirm Password</label>
-        <input type="password" name="password2" required>
 
-        <button type="submit" class="btn">
-            Register
+        <input
+            type="password"
+            name="password2"
+            placeholder="Confirm your password"
+            required
+        >
+
+
+        <button type="submit"
+                class="hero-button">
+
+            Create Account
+
         </button>
 
     </form>
 
-    <p>
+
+    <p style="text-align:center; margin-top:25px;">
+
         Already have an account?
-        <a href="{% url 'login' %}">Login here</a>
+
+        <a href="{% url 'login' %}"
+           style="color:#70445c; font-weight:bold;">
+
+            Login here
+
+        </a>
+
     </p>
 
 </div>
 
+
 <footer>
-    <p>© 2026 SpaCare. All Rights Reserved.</p>
+
+    <div class="footer-logo">
+        Spa<span>Care</span>
+    </div>
+
+    <p>
+        Relax • Refresh • Rejuvenate
+    </p>
+
+    <p class="copyright">
+        © 2026 SpaCare. All Rights Reserved.
+    </p>
+
 </footer>
 
 </body>
+
 </html>

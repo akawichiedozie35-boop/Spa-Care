@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
@@ -23,6 +23,7 @@ def book_appointment(request):
         form = AppointmentForm(request.POST)
 
         if form.is_valid():
+
             appointment = form.save(commit=False)
             appointment.customer = request.user
             appointment.save()
@@ -62,16 +63,18 @@ def book_appointment(request):
     )
 
 
+@login_required
 def my_appointments(request):
     appointments = Appointment.objects.filter(
-        customer=request.user
-    )
+        Customer=request.user
+    ).order_by('-date', '-time')
 
     return render(
         request,
         'appointments/my_appointments.html',
         {'appointments': appointments}
     )
+
 
 def register(request):
     if request.method == 'POST':
@@ -123,15 +126,17 @@ def user_logout(request):
 
 @login_required
 def cancel_appointment(request, appointment_id):
-    appointment = Appointment.objects.get(
+    appointment = get_object_or_404(
+        Appointment,
         id=appointment_id,
-        customer=request.user
+        Customer=request.user
     )
 
-    appointment.status = 'Cancelled'
-    appointment.save()
+    if request.method == 'POST':
+        appointment.delete()
+        messages.success(
+            request,
+            'Appointment cancelled successfully.'
+        )
 
     return redirect('my_appointments')
-
-
-

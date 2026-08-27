@@ -1,45 +1,117 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Book Appointment - SpaCare</title>
-    <link rel="stylesheet" href="{% static 'appointments/style.css' %}">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Book Appointment | SpaCare</title>
+
+    <link rel="stylesheet"
+          href="/static/appointments/style.css">
 </head>
 
 <body>
 
 <nav class="navbar">
-    <div class="logo">SpaCare</div>
 
-    <div>
-        <a href="/">Home</a>
-        <a href="{% url 'my_appointments' %}">My Appointments</a>
-        <a href="{% url 'logout' %}">Logout</a>
+    <div class="logo">
+        Spa<span>Care</span>
     </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="{% url 'my_appointments' %}">
+            My Appointments
+        </a>
+
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+
+    </div>
+
 </nav>
 
-<div class="form-container">
 
-    <h1>Book Your Appointment</h1>
+<section class="booking-section">
 
-    <form method="POST">
+    <div class="booking-container">
 
-        {% csrf_token %}
+        <div class="booking-header">
 
-        {{ form.as_p }}
+            <p class="section-label">
+                SPA APPOINTMENT
+            </p>
 
-        <button type="submit" class="btn">
-            Book Appointment
-        </button>
+            <h1>
+                Book Your Appointment
+            </h1>
 
-    </form>
+            <p>
+                Choose your preferred service, date and time.
+            </p>
 
-</div>
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+
+            <button type="submit"
+                    class="hero-button booking-button">
+
+                Confirm Appointment
+
+            </button>
+
+        </form>
+
+
+        <div class="booking-note">
+
+            <span>🌸</span>
+
+            <p>
+                Please arrive a few minutes before your
+                scheduled appointment.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
 
 <footer>
-    <p>© 2026 SpaCare. All Rights Reserved.</p>
+
+    <div class="footer-logo">
+        Spa<span>Care</span>
+    </div>
+
+    <p>
+        Relax • Refresh • Rejuvenate
+    </p>
+
+    <p class="copyright">
+        © 2026 SpaCare. All Rights Reserved.
+    </p>
+
 </footer>
 
 </body>
+
 </html>

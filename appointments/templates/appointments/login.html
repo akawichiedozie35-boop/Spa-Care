@@ -1,58 +1,116 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Login - SpaCare</title>
-    <link rel="stylesheet" href="{% static 'appointments/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SpaCare</title>
+
+    <link rel="stylesheet"
+          href="/static/appointments/style.css">
 </head>
 
 <body>
 
 <nav class="navbar">
-    <div class="logo">SpaCare</div>
 
-    <div>
-        <a href="/">Home</a>
-        <a href="{% url 'register' %}">Register</a>
+    <div class="logo">
+        Spa<span>Care</span>
     </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{% url 'register' %}" class="nav-register">
+            Register
+        </a>
+    </div>
+
 </nav>
+
 
 <div class="form-container">
 
     <h1>Welcome Back</h1>
 
+    <p style="text-align:center; color:#777; margin-bottom:25px;">
+        Login to manage your spa appointments.
+    </p>
+
     {% if messages %}
+
         {% for message in messages %}
-            <p>{{ message }}</p>
+
+            <p style="text-align:center;">
+                {{ message }}
+            </p>
+
         {% endfor %}
+
     {% endif %}
+
 
     <form method="POST">
 
         {% csrf_token %}
 
         <label>Username</label>
-        <input type="text" name="username" required>
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter your username"
+            required
+        >
+
 
         <label>Password</label>
-        <input type="password" name="password" required>
 
-        <button type="submit" class="btn">
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        >
+
+
+        <button type="submit" class="hero-button">
             Login
         </button>
 
     </form>
 
-    <p>
+
+    <p style="text-align:center; margin-top:25px;">
+
         Don't have an account?
-        <a href="{% url 'register' %}">Register here</a>
+
+        <a href="{% url 'register' %}"
+           style="color:#70445c; font-weight:bold;">
+            Create an account
+        </a>
+
     </p>
 
 </div>
 
+
 <footer>
-    <p>© 2026 SpaCare. All Rights Reserved.</p>
+
+    <div class="footer-logo">
+        Spa<span>Care</span>
+    </div>
+
+    <p>
+        Relax • Refresh • Rejuvenate
+    </p>
+
+    <p class="copyright">
+        © 2026 SpaCare. All Rights Reserved.
+    </p>
+
 </footer>
 
 </body>
